@@ -10,7 +10,7 @@
       "instalar": "instalar.sh",
       "desinstalar": "desinstalar.sh",
       "testar": "testar.sh",
-      "categoria": "Agente",
+      "categoria": "Agente de IA",
       "pagina": {
         "rotulo": "Muse Code",
         "porta": 8892,

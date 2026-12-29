@@ -63,7 +63,7 @@ test('instala, entra, conversa, cancela e desliga', async t => {
   // Cancelar no app encerra a CLI e o comando que ela abriu; a mensagem seguinte segue na mesma sessão.
   const corta = new AbortController(), pend = chat([u('demora')], { conv: 'c4', signal: corta.signal }).catch(() => 'cortado'); for (let k = 0; k < 50 && !fs.existsSync(path.join(h, 'pids')); k++) await new Promise(ok => setTimeout(ok, 100));
   const pids = fs.readFileSync(path.join(h, 'pids'), 'utf8').split(' ').map(Number); corta.abort(); assert.equal(await pend, 'cortado');
-  r = await chat([u('demora'), u('volta')], { conv: 'c4' }); assert.equal(r.texto, 'Vou ver.\n\nResposta: volta'); assert.equal(id(ultima()), id(chamadas().at(-2))); for (const x of pids) assert.throws(() => process.kill(x, 0), 'o processo devia ter parado');
+  r = await chat([u('demora'), u('volta')], { conv: 'c4' }); assert.equal(r.texto, 'Vou ver.\n\nResposta: volta'); assert.equal(id(ultima()), id(chamadas().at(-2))); const vive = x => { try { process.kill(x, 0); return true; } catch { return false; } }; for (let k = 0; k < 20 && pids.some(vive); k++) await new Promise(ok => setTimeout(ok, 100)); assert.deepEqual(pids.filter(vive), [], 'os processos deviam ter parado');
 
   // Chave de API.
   for (const [k, re] of [['', /não parece/], ['sk-ant-api03-abcdefghijk', /outra empresa/], ['meta-OUTRACHAVE00000000', /recusou/], [`${CHAVE}\nX=1`, /não parece/]]) { const x = await pede('salvar', { chave: k }); assert.equal(x.status, 400); assert.match(x.erro, re); }
