@@ -1,7 +1,7 @@
 # meu-bot-muse
 
 O módulo **Muse Code** do [meu-bot](https://agentesgrok.com): os modelos da Meta no chat, com a conta da Meta ou a chave de
-API da própria pessoa. Grátis, sem licença. Precisa do backend 1.18.46 ou mais novo.
+API da própria pessoa. Grátis, em qualquer plano. Precisa do backend 1.18.46 ou mais novo.
 
 ## Como incluir
 
@@ -38,3 +38,5 @@ instale o Muse Code se ela pedir (uns 600 MB), entre e marque os modelos.
 `agente.mjs` tem tudo o que é do Muse. Os outros arquivos de `muse/` são iguais aos do `meu-bot-codex`, menos os textos.
 
 Testes: `npm test`, com um Muse de mentira.
+
+Licença: [MIT](LICENSE).
