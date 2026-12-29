@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Muse Code</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="estilo.css"></head>
+<body><main>
+  <header><h1>Muse Code</h1></header>
+  <p class="nota">Use o agente da Meta no chat do meu-bot, com a sua conta ou a sua chave.</p>
+  <p id="erro" class="erro" role="alert" hidden></p>
+  <fieldset id="modos" class="modos" hidden><legend>Entrar com</legend>
+    <label><input type="radio" name="modo" value="conta">Minha conta<small>A sua conta da Meta</small></label>
+    <label><input type="radio" name="modo" value="chave">Chave de API<small>Paga por uso à Meta</small></label>
+  </fieldset>
+  <div class="situacao"><p id="situacao" role="status">Conferindo…</p><button id="atualizar" type="button" class="leve">Atualizar</button></div>
+  <dl id="linhas" hidden></dl>
+  <p id="aviso" class="aviso" hidden></p>
+
+  <section id="sem-agente" class="quadro" hidden>
+    <p>A instalação usa o instalador oficial da Meta, fica só na sua conta desta máquina e ocupa uns 600 MB.</p>
+    <button id="instalar" type="button">Instalar o Muse Code</button>
+  </section>
+
+  <section id="da-conta" class="quadro" hidden>
+    <button id="entrar" type="button">Entrar com a minha conta</button>
+    <div id="login" hidden>
+      <p>Abra a página da Meta e confira se ela mostra este código:</p>
+      <p id="codigo" class="codigo"></p>
+      <a id="abrir" class="botao" target="_blank" rel="noreferrer">Abrir a página da Meta</a>
+      <p class="nota">Se a página pedir o código, digite o que está acima. Não o passe a ninguém.</p>
+      <button id="cancelar" type="button" class="leve">Cancelar</button>
+    </div>
+  </section>
+
+  <section id="da-chave" class="quadro" hidden>
+    <div id="guardada" hidden><p>Chave guardada, com final <strong id="final"></strong>.</p><div class="botoes"><button id="trocar" type="button" class="leve">Trocar</button><button id="apagar" type="button" class="leve erro">Apagar</button></div></div>
+    <form id="form-chave" novalidate><label class="campo" for="chave">Chave de API da Meta</label><div class="lado"><input id="chave" type="password" autocomplete="off" spellcheck="false"><button type="submit">Salvar</button></div>
+      <p class="nota"><a href="https://dev.meta.ai/api-keys" target="_blank" rel="noreferrer">Pegar uma chave</a>. Ela fica só nesta máquina, e cada uso é cobrado na sua conta da Meta.</p></form>
+  </section>
+
+  <fieldset id="modelos" class="modelos" hidden><legend>Modelos no chat</legend><p id="quantos" class="nota"></p><div id="lista"></div></fieldset>
+  <p id="poderes" class="nota" hidden>No chat, o Muse Code grava só na pasta de trabalho do agente (agent-workspace).</p>
+</main><script type="module" src="app.js"></script></body></html>

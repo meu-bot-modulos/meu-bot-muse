@@ -1,0 +1,40 @@
+{
+  "produto": "meu-bot-muse",
+  "modulos": [
+    {
+      "id": "muse",
+      "rotulo": "Muse Code",
+      "descricao": "Converse com o Muse Code, o agente da Meta, no chat do meu-bot, com a sua conta da Meta ou a sua chave de API. Grátis.",
+      "versao": "0.1.0",
+      "pasta": "muse",
+      "instalar": "instalar.sh",
+      "desinstalar": "desinstalar.sh",
+      "testar": "testar.sh",
+      "categoria": "Agente",
+      "pagina": {
+        "rotulo": "Muse Code",
+        "porta": 8892,
+        "caminho": "/"
+      },
+      "guia": {
+        "paraQue": "Ter os modelos da Meta no menu de modelos do chat, com a sua conta ou a sua chave.",
+        "cuidados": [
+          "Com a chave de API, a Meta cobra por uso na sua conta.",
+          "O Muse Code grava só na pasta de trabalho do agente.",
+          "A instalação dele ocupa uns 600 MB.",
+          "Navegador, Gmail e os MCPs do meu-bot continuam só no Claude."
+        ],
+        "texto": [
+          "Abra a página, instale o Muse Code se ela pedir e entre com a sua conta ou com uma chave.",
+          "Marque os modelos que quer no chat e escolha um deles no menu de modelos da conversa.",
+          "Desligar o módulo tira os modelos do chat e mantém o seu login."
+        ]
+      },
+      "requisitos": [
+        "Node 20 ou mais novo nesta máquina",
+        "Backend do meu-bot 1.18.46 ou mais novo",
+        "No Linux, o pacote bubblewrap"
+      ]
+    }
+  ]
+}
