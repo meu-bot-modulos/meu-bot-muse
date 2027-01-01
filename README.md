@@ -1,5 +1,7 @@
 # meu-bot-muse
 
+[![MBP 1](https://img.shields.io/badge/MBP-1-2f6feb)](https://github.com/meu-bot-modulos/meu-bot-protocol)
+
 O módulo **Muse Code** do [meu-bot](https://agentesgrok.com): os modelos da Meta no chat, com a conta da Meta ou a chave de
 API da própria pessoa. Grátis, em qualquer plano. Precisa do backend 1.18.46 ou mais novo.
 
